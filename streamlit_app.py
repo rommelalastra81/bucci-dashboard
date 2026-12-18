@@ -27,7 +27,7 @@ if authenticated_user is None:
         """,
         unsafe_allow_html=True,
     )
-    st.title("Login")
+    #st.title("Login")
 
     if not has_users():
         st.info("No accounts exist yet. Create the initial admin account to continue.")
@@ -79,7 +79,7 @@ if authenticated_user is None:
 pages = {
     "Main Page": [
         st.Page("home.py", title="Home"),
-        st.Page("line_graphs.py", title="Line Graph"),
+        st.Page("graphs.py", title="Line Graph"),
     ],
     "Settings": [
         st.Page("account_management.py", title="Account Management"),
