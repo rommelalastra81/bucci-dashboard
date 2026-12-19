@@ -9,7 +9,7 @@ class AttendanceData:
 
     def load_data(self, dates: list) -> pd.DataFrame:
 
-        dfs = [pd.read_csv(self.csv_path.parent / f"{d}.csv") for d in dates]
+        dfs = [pd.read_csv(self.csv_path / f"{d}.csv") for d in dates]
         first_name_counts = [df["first_name"].count() for df in dfs]
 
         return first_name_counts
