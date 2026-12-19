@@ -7,9 +7,10 @@ from computations.attendance_data import AttendanceData
 
 st.set_page_config(page_title="Attendance Data", page_icon="📊")
 
-data_path = Path(__file__).parent / "data"
-dates_data = ["01-09-2027", "01-16-2027", "01-23-2027", "01-30-2027"]
+data_path = Path(__file__).parent / "data" / "attendance"
+
 try:
+    dates_data = AttendanceData(data_path).get_dates()
     attendance = AttendanceData(data_path).load_data(dates=dates_data)
 except (FileNotFoundError, ValueError) as error:
     st.error(f"Could not load the attendance data: {error}")

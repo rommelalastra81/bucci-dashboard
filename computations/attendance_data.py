@@ -13,3 +13,10 @@ class AttendanceData:
         first_name_counts = [df["first_name"].count() for df in dfs]
 
         return first_name_counts
+    
+    def get_dates(self) -> list:
+
+        csv_files = list(self.csv_path.glob("*.csv"))
+        dates = [f.stem for f in csv_files]
+        
+        return sorted(dates)
