@@ -7,7 +7,7 @@ from computations.grade_data import GradeData
 
 
 st.set_page_config(page_title="Python 101 Grades", page_icon="📊")
-st.title("Python 101 Grades")
+#st.title("Python 101 Grades")
 
 data_path = Path(__file__).parent / "data" / "sampledata.csv"
 
@@ -20,6 +20,8 @@ except (FileNotFoundError, ValueError) as error:
 chart_data = grades.assign(chart_position=5 - grades["grade"])
 #tick_values = [tick / 10 for tick in range(41)]
 #tick_labels = [f"{5 - value:g}" for value in tick_values]
+
+container = st.container(border=True)
 
 figure = px.bar(
     chart_data,
@@ -43,4 +45,5 @@ figure.update_yaxes(
     #ticktext=tick_labels,
 )
 
-st.plotly_chart(figure, use_container_width=True)
+#st.plotly_chart(figure, use_container_width=True)
+container.plotly_chart(figure, use_container_width=True)

@@ -79,7 +79,8 @@ if authenticated_user is None:
 pages = {
     "Main Page": [
         st.Page("home.py", title="Home"),
-        st.Page("graphs.py", title="Line Graph"),
+        st.Page("graphs.py", title="Graph"),
+        st.Page("bucci_graphs.py", title="Bucci Graph"),
     ],
     "Settings": [
         st.Page("account_management.py", title="Account Management"),
